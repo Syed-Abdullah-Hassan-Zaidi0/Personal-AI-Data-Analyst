@@ -1,0 +1,138 @@
+PROJECT NAME
+Personal AI Data Analyst
+
+
+PROBLEM
+Many people work with messy CSV, Excel, or JSON files but lose time trying to remember pandas syntax, plotting code, and data-cleaning steps.
+
+Traditional "chat with your data" tools also have a major weakness: they often ask the LLM to answer directly. That creates problems because LLMs are not reliable for calculations on real datasets and may hallucinate values, summaries, or insights.
+
+
+SOLUTION
+This project solves the problem by combining AI with actual Python execution.
+
+Instead of asking the model to do the math itself, the app:
+1. Loads the dataset.
+2. Detects column types such as numeric, categorical, and datetime.
+3. Suggests useful analyses, cleaning actions, and chart ideas.
+4. Converts common prompts into trusted Python code deterministically.
+5. Uses a local Ollama model only when needed for custom prompts.
+6. Executes the generated code on the real DataFrame.
+7. Returns a text result, a table, or a chart.
+
+This makes the project much more reliable than a normal chatbot because Python performs the calculations, not the language model.
+
+
+TECHNOLOGIES USED
+1. Python
+   Main programming language for the app.
+
+2. Streamlit
+   Used to build the user interface quickly as a web dashboard.
+
+3. pandas
+   Used for loading, cleaning, transforming, and analyzing tabular data.
+
+4. matplotlib
+   Used for visualizations such as histograms, scatter plots, line charts, moving averages, and heatmaps.
+
+5. numpy
+   Used for numeric operations and array-based calculations.
+
+6. scipy
+   Used for anomaly detection with z-score logic.
+
+7. openpyxl
+   Used for reading Excel files.
+
+8. Ollama
+   Used to run local LLM models such as `llama3.2:1b` for custom prompt-to-code generation.
+
+
+HOW SOMEONE CAN USE IT FROM GITHUB
+If this project is uploaded to GitHub, a user can use it with the following steps:
+
+1. Clone the repository:
+   git clone <your-repo-url>
+
+2. Move into the project folder:
+   cd AI PROJECT
+
+3. Install Python dependencies:
+   py -3 -m pip install -r requirements.txt
+
+4. Install Ollama if they want custom AI-generated prompts.
+
+5. Pull a local model, for example:
+   ollama pull llama3.2:1b
+
+6. Run the app:
+   .\run_app.ps1
+
+7. Open the Streamlit URL shown in the terminal, usually:
+   http://localhost:8501
+
+8. Upload a CSV, Excel, or JSON file.
+
+9. Choose a suggested chart, choose a suggested analysis, or write a custom prompt.
+
+10. Click "Run analysis" to get the result.
+
+
+ADVANTAGES
+1. More accurate than a normal chatbot
+   Python executes the calculations on the real dataset, so results are more trustworthy.
+
+2. Works with local files
+   Users can upload CSV, Excel, and JSON files directly.
+
+3. Supports local AI
+   Ollama allows private, local prompt-to-code generation without relying on a cloud API.
+
+4. Easy for beginners
+   Users do not need to remember pandas or matplotlib syntax.
+
+5. Useful for fast exploration
+   The app provides instant prompts, chart suggestions, and cleaning suggestions.
+
+6. Better for data storytelling
+   It can return both tables and charts, making analysis easier to understand.
+
+7. Extensible
+   New deterministic prompts, cleaning rules, and chart types can be added easily.
+
+
+MAIN FUNCTIONS
+1. File Loading
+   Loads CSV, Excel, and JSON files into a pandas DataFrame.
+
+2. Column Type Detection
+   Detects numeric, categorical, and datetime-like columns.
+
+3. Prompt Suggestions
+   Recommends useful analysis prompts based on the dataset structure.
+
+4. Chart Suggestions
+   Recommends chart-focused prompts such as line charts, histograms, moving averages, and heatmaps.
+
+5. Data Cleaning Suggestions
+   Detects possible issues like duplicates, missing values, placeholder text, whitespace, and type conversion opportunities.
+
+6. Deterministic Prompt-to-Code Translation
+   Converts common prompts into trusted Python code without needing an LLM.
+
+7. Local LLM Integration
+   Uses Ollama for custom prompts when deterministic rules do not match.
+
+8. Safe Execution Flow
+   Runs code against the real DataFrame and returns text, tables, or charts.
+
+9. Downloadable Results
+   Table results can be downloaded as CSV files.
+
+10. Interactive Dashboard
+    Streamlit provides a clean interface for uploading files, selecting prompts, and viewing outputs.
+
+
+SHORT GITHUB DESCRIPTION
+Personal AI Data Analyst is a Streamlit-based local data analysis assistant that reads flat files, suggests cleaning and chart ideas, translates prompts into Python, and executes real analysis on pandas DataFrames using deterministic logic and optional Ollama-powered local LLM support.
