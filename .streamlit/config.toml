@@ -1,0 +1,44 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "dark"
+primaryColor = "#6FF2FF"
+backgroundColor = "#21165C"
+secondaryBackgroundColor = "#2C1F75"
+textColor = "#F3F0FF"
+borderColor = "#6C5FC7"
+linkColor = "#6FF2FF"
+codeTextColor = "#FFE27A"
+codeBackgroundColor = "#170F45"
+baseRadius = "0px"
+buttonRadius = "0px"
+showWidgetBorder = true
+font = "'Chakra Petch', 'Segoe UI', sans-serif"
+headingFont = "'Michroma', 'Chakra Petch', sans-serif"
+codeFont = "Consolas, 'Courier New', monospace"
+baseFontSize = 16
+dataframeBorderColor = "#4A3DA0"
+dataframeHeaderBackgroundColor = "#34268A"
+
+[theme.sidebar]
+backgroundColor = "#1B124F"
+secondaryBackgroundColor = "#2C1F75"
+
+[[theme.fontFaces]]
+family = "Michroma"
+url = "app/static/michroma-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Chakra Petch"
+url = "app/static/chakra-petch-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Chakra Petch"
+url = "app/static/chakra-petch-latin-600-normal.woff2"
+weight = 600
