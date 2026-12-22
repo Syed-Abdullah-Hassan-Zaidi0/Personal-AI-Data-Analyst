@@ -93,6 +93,8 @@ def _detect_column_types(df: pd.DataFrame) -> dict[str, list[str]]:
     datetime_cols: list[str] = []
 
     for column in df.columns:
+        if column in numeric:
+            continue
         series = df[column]
         try:
             if np.issubdtype(series.dtype, np.datetime64):
@@ -489,7 +491,7 @@ def prompt_to_code(prompt: str, df: pd.DataFrame, chart_config: dict[str, Any] |
                     temp[{datetime_column!r}] = pd.to_datetime(temp[{datetime_column!r}], errors="coerce")
                     temp[{agg_column!r}] = pd.to_numeric(temp[{agg_column!r}], errors="coerce")
                     temp = temp.dropna(subset=[{datetime_column!r}, {agg_column!r}])
-                    monthly = temp.set_index({datetime_column!r}).resample("M")[{agg_column!r}].sum().reset_index()
+                    monthly = temp.set_index({datetime_column!r}).resample("ME")[{agg_column!r}].sum().reset_index()
                     plt.figure(figsize=({chart["width"]}, {chart["height"]}))
                     plt.plot(
                         monthly[{datetime_column!r}],
@@ -509,7 +511,7 @@ def prompt_to_code(prompt: str, df: pd.DataFrame, chart_config: dict[str, Any] |
                 temp = df.copy()
                 temp[{datetime_column!r}] = pd.to_datetime(temp[{datetime_column!r}], errors="coerce")
                 temp = temp.dropna(subset=[{datetime_column!r}])
-                result = temp.set_index({datetime_column!r}).resample("M")[{agg_column!r}].sum().reset_index()
+                result = temp.set_index({datetime_column!r}).resample("ME")[{agg_column!r}].sum().reset_index()
                 """
             )
 
@@ -522,7 +524,7 @@ def prompt_to_code(prompt: str, df: pd.DataFrame, chart_config: dict[str, Any] |
                 temp = df.copy()
                 temp[{datetime_column!r}] = pd.to_datetime(temp[{datetime_column!r}], errors="coerce")
                 temp = temp.dropna(subset=[{datetime_column!r}])
-                result = temp.set_index({datetime_column!r}).resample("M").size().reset_index(name="count")
+                result = temp.set_index({datetime_column!r}).resample("ME").size().reset_index(name="count")
                 """
             )
 

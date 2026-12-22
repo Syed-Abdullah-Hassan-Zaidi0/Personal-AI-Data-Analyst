@@ -1,5 +1,11 @@
 # Personal AI Data Analyst
 
+**[Try the live demo](https://syed-abdullah-hassan-zaidi0.github.io/Personal-AI-Data-Analyst/)**
+
+![Personal AI Data Analyst](docs/preview.jpg)
+
+The live demo runs Python inside the visitor's browser, so uploaded files stay on their device. It has sample data and all the suggested prompts. Free-form questions with a local Ollama model need the app on your own computer.
+
 A Streamlit app that lets you upload flat files, get deterministic analysis suggestions, and optionally use a local Ollama model to translate custom natural-language questions into Python code that runs against a pandas DataFrame.
 
 ## Features
@@ -18,6 +24,10 @@ A Streamlit app that lets you upload flat files, get deterministic analysis sugg
 
 - `app.py`: Streamlit interface.
 - `analyst.py`: data loading, prompt suggestions, prompt-to-code translation, execution engine, and Ollama connector.
+- `theme.py`, `theme.css`: the futuristic look (page styles, animations, chart colors).
+- `.streamlit/config.toml`, `static/`: Streamlit theme and fonts.
+- `sample_sales.csv`: simulated sales data for trying the app.
+- `index.html`: the live demo page. It runs the same files in the browser with [stlite](https://github.com/whitphx/stlite).
 - `requirements.txt`: Python dependencies.
 
 ## Install
